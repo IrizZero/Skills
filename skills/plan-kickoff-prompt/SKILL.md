@@ -1,6 +1,6 @@
 ---
 name: plan-kickoff-prompt
-description: Generate a directive kickoff prompt for a fresh session to EXECUTE an approved implementation plan - typically right after superpowers:writing-plans finishes. Directive by design; the plan already passed its gates. Not for discussion handoffs - that is neutral-handoff-prompt's job.
+description: Generate a directive kickoff prompt for a fresh session to EXECUTE an approved implementation plan - typically right after a Tier 2 plan passes plan-reviewer and the owner approves it. Directive by design; the plan already passed its gates. Not for discussion handoffs - that is neutral-handoff-prompt's job.
 disable-model-invocation: true
 ---
 
@@ -32,10 +32,10 @@ given open questions re-litigates settled scope.
 ## Prompt structure
 
 **1. Identity + entry point.**
-Repo path (exact cwd the session must start in), and the instruction to begin
-with the executing-plans skill:
-> cd into `<repo>`. Invoke `superpowers:executing-plans` and execute the plan
-> at `<exact plan path>`.
+Repo path (exact cwd the session must start in), and the instruction to read
+and execute the plan:
+> cd into `<repo>`. Read the plan at `<exact plan path>` in full, then execute
+> it task by task.
 
 **2. Scope anchor.**
 One or two sentences: what the plan delivers and the plan id/name. Enough for
@@ -49,7 +49,7 @@ State each as a directive: "amier decided X (<date>) - follow it even where
 the plan text differs." If none: omit the section entirely.
 
 **4. Fog protocol (if the plan has fog sections).**
-Superpowers plans end with "Not yet specified" / "Out of scope". Remind the
+Plans may end with "Not yet specified" / "Out of scope". Remind the
 executor: hit something blurry -> check the fog sections; listed = skip it,
 not listed = stop and ask. Never improvise past fog.
 
@@ -69,8 +69,8 @@ why), test/verify evidence, anything stopped-and-waiting. One short section.
 ## Template
 
 ```
-cd into <repo path>. Invoke superpowers:executing-plans and execute the plan
-at <plan path>.
+cd into <repo path>. Read the plan at <plan path> in full, then execute it
+task by task.
 
 Plan scope: <one-two sentences - what it delivers>.
 

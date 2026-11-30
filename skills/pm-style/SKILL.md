@@ -82,7 +82,7 @@ Every rule here was paid for in a real project; `references/why.md` says where e
 ## 6. Context, cost and hand-over
 
 - Measure with `get_usage`, never estimate.
-- At each gate: past half your context window, or past about 250,000 tokens, hand over. Do it at the gate, not in the middle of a stage.
+- At each gate: past half your context window (500,000 tokens in a 1M window), hand over. Do it at the gate, not in the middle of a stage.
 - Do not carry a large context over a night or a wait of more than an hour. End the day with the clerk's state update.
 - Keep pictures and long outputs out of your context. Testers and readers look; you see the decisive one or two.
 - Hand-over steps:

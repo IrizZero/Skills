@@ -64,6 +64,44 @@ When you copy the film engine, apply the "Engine lessons" to the copy before its
 The steps have varied by video. Across the films they included: brief questions, a style proof (first film only), the script or its outline, storyboard stills, reviews (a Codex `gpt-6-sol` manager-view debate, and once a product review by the ODS session), narration, animation (up to three parallel Opus lanes), music samples for amier to pick by ear, numbered cuts, then the boss's change rounds.
 Script, storyboard and the brief always waited for amier's OK. Later builds sometimes ran ahead of amier's listening; when that happens, say so plainly.
 Scale the steps to the job and say at the start which ones you plan to use and why.
+From 2026-11-24 the reviews are the four gates in "Review gates" below.
+
+## Review gates
+
+Added 2026-11-24, from the solar farm film.
+Use these for any video that goes to the boss or a client.
+For a small internal clip, say at the start which ones you skip and why.
+A reviewer never edits the video. Each gate ends with amier choosing which findings to take.
+
+1. **Device facts, before the storyboard.**
+   Write one line for each device or feature the video will show: what it does, for whom, and what it does not do.
+   Take them from the source document and mark any line that is your own reading.
+   Give the list to amier to pass to the person who owns the product.
+   Why: on the solar film three of the four rework rounds were about facts (six AI modules cut to five, "exact spot" corrected to "alarm zone", homing in corrected to patrolling a zone).
+   The proposal itself read the wrong way, so no outside reviewer could have caught them.
+2. **Marketing view of the script, before any voice is recorded.**
+   Codex `gpt-6-sol` at high, as a marketing copywriter for this kind of client.
+   It asks: is this the right thing to say, in the right order and words?
+   What is the one idea the viewer keeps? Does the close leave a mark?
+   Does any phrase sound odd, repeat, or talk down to the viewer?
+   Its leash: it may reword and reorder, but it may not add a claim the source does not make.
+   It marks each line it proposes "same claim" or "new claim". New claims go to amier.
+   Why: the big boss heard "your team" twice and found it odd, after the film was final. A wording change after recording costs a re-record and a new render.
+3. **Customer view, on the script and storyboard.**
+   Codex `gpt-6-sol` at high, as a busy manager at the client who is not an engineer and sees it once.
+   It scores information, visuals, story, credibility, clarity, pacing and phone fit, frame by frame, and names its top five changes.
+4. **Customer view again, on the first full cut.**
+   The same reviewer, given a contact sheet of the finished file, the captions with their times, and the script.
+
+Rules for gates 2 to 4:
+
+- Gates 2 and 3 may be one Codex run with two separate sections.
+- Give the reviewer the brief: purpose, audience, where the video is shown, and what must not appear.
+  Without it, the three-tier review marked the film down for having no call to action, which amier did not want.
+- Each review returns a ranked list, with Minors listed once, and an "Outside scope" list of at most three.
+- Codex cannot hear. It reads the script and looks at frames. How a line sounds is still judged by amier's ear.
+- Load the `codex-exec` skill before the run.
+- Record the findings and amier's decision on each in the video's `STATUS.md`.
 
 ## Rules that hold for every video
 

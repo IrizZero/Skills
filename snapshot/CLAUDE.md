@@ -31,7 +31,7 @@ Use for audit `USER:` fields, work attribution, task ownership and "current user
   Never turn on an auto-archive setting (`auto_archive_on_pr_close`, `auto_archive_inactive_days`); both stay off.
   Why: on 2026-10-23 a session archived itself after "can't you do it?", which I had meant only for the branch cleanup.
   Hook: `guard.js` denies `archive_session` and turning on either auto-archive setting.
-- **Fixed - confirm before editing.** If my prompt cites a file that defines the scope (plan, spec, design doc, session prompt such as `docs/plans/` or `PROMPT.md`), or names both the file and the change to make, go ahead. Otherwise restate the change in 2-3 bullets (what changes, where, any unstated assumption) and wait for my OK. Skip this inside a running `superpowers:*` flow (brainstorming, writing-plans, executing-plans, subagent-driven-development) once I have approved its design or plan in that flow. Until then this rule still applies. Transient scratchpad working files for the current task and your auto-memory files (`~/.claude/projects/*/memory/`) are not edits for this rule; CLAUDE.md, skills, agents and settings still are. Once I OK a change, carry it through without asking again for steps it covers.
+- **Fixed - confirm before editing.** If my prompt cites a file that defines the scope (plan, spec, design doc, session prompt such as `docs/plans/` or `PROMPT.md`), or names both the file and the change to make, go ahead. Otherwise restate the change in 2-3 bullets (what changes, where, any unstated assumption) and wait for my OK. Transient scratchpad working files for the current task and your auto-memory files (`~/.claude/projects/*/memory/`) are not edits for this rule; CLAUDE.md, skills, agents and settings still are. Once I OK a change, carry it through without asking again for steps it covers.
 
 ## How I work
 
@@ -60,7 +60,7 @@ Use for audit `USER:` fields, work attribution, task ownership and "current user
 - **Reuse before writing:** before adding code, check in order: already in this codebase (helper, util, type, pattern) -> stdlib -> native platform feature (DB constraint, native input, CSS) -> an already-installed dependency. Write new code only when none fits; never add a dependency for what a few lines do. Why: re-implementing what already lives a few files over is the most common agent slop, and every new dependency is upkeep.
 - **GPU check, early (2026-11-20):** when a project does heavy computing (AI models, video, large image work), at its first real run test that the graphics card is actually used, by watching it during the run (`nvidia-smi`), not by reading the code. Tell me which steps run on the card and which on the processor. If it is not used, say why and what it would take. Why: the change detection POC ran for days before anyone told me whether it used the card.
 - **Compaction:** when compacting, keep the modified-file list, worktree path and branch, test commands run with their results, and open owner gates or approvals.
-- **Reviewers run on Opus:** every review or adversarial-check subagent (superpowers task reviews and re-reviews included) runs on Opus; cheaper models only implement or search.
+- **Reviewers run on Opus:** every review or adversarial-check subagent (task reviews and re-reviews included) runs on Opus; cheaper models only implement or search.
 
 ## Scope while implementing
 
@@ -74,22 +74,26 @@ This exception overrides the rule above.
 List each fix separately in the summary.
 Bad UI and broken tests reaching prod is what this prevents.
 
-None of this applies when I ask for cleanup, refactoring or "while you're in there", or when an `executing-plans` step or the plan/spec already scopes the change.
+None of this applies when I ask for cleanup, refactoring or "while you're in there", or when the plan or spec already scopes the change.
 
 ## Process
 
 - **Skills are tools, not rules.** Use one when it would change the outcome.
-  The "1% chance, must invoke" rule and the Red Flags table in `using-superpowers` do not apply here.
   State in one line the tier you picked and why; I can override.
 - **Tier by what can go wrong** (unsure: take the higher tier):
   - 0, clear and contained: restate (confirm rule), do it, verify with the real checks.
-  - 1, bounded feature: agree the design in chat or a short spec, build in the same session, then one `gpt-6-sol` high diff review before merge. No writing-plans.
+  - 1, bounded feature: agree the design in chat or a short spec, build in the same session, then one `gpt-6-sol` high diff review before merge. No separate plan.
   - 2, risky or long (tenant isolation, auth, migrations or stored formats, contracts between portal, apps and workers, order-dependent or delegated work, multi-week): spec, a lean plan that records decisions not code, `plan-reviewer`, a Sol diff review per part.
     River and the tablet kickoff template are Tier 2 and keep their own rules.
 - **Test-first** where the expected result can be written down first (services, isolation, migrations, rule logic).
   Views: UI gate plus a browser check. Flutter and Python: state what you checked by hand.
-  While working, run the tests for the code you changed and for its callers; after changing shared code, run the full non-perf suite then, not only at review.
-  Before each review, and before merge on the code that will land (main merged in), run the full non-perf suite and report passed, failed and skipped counts, naming every skip and failure.
+  Which test run a change needs is a rule of the repo, not a judgement call. In ODS it is the table in `AGENTS.md`, "Which run a change needs": run `scripts\run-tests.ps1 -Advise` and run what it prints, before each review and before merge.
+  The full suite runs only where that rule asks for it, once per mergeable piece, on the code that will land (main merged in). A step of a shared-layer or foundation refactor runs the fast suite.
+  Report passed, failed and skipped counts, naming every skip and failure. A skipped test is not a passed test.
+  If a run fails, fix it, then re-run the failed tests and the run the rule named, not a wider one, unless the fix touched a wider category.
+  Before a test run of 5 minutes or more, tell me in one line which run, why and about how long, then start it without waiting.
+  In a repo without such a rule: the tests for the code you changed, its callers and its module while working, and the full suite once before merge.
+  Why (2026-11-25, 2026-11-26): the full suite takes about 20 minutes and ran three or four times per River task, about 40 percent of the time.
 - **Specs:** a `**Scope:**` line after the title, in my words from my first request; change it only when I change the goal.
   Everything the build needs goes in before I approve it.
   A later design change, including one found mid-build, needs my OK again.
@@ -99,8 +103,8 @@ None of this applies when I ask for cleanup, refactoring or "while you're in the
   A Sol diff review gets a package (the diff, the Scope and acceptance criteria, test results) and returns Blocker, Major and Minor findings only.
   Minors are listed once, never looped on.
 - **Plans** (Tier 2) stay in the same session; move to a fresh one at about half the context, measured with `get_usage`.
-  After writing-plans' Self-Review, run `plan-reviewer`; an unfixed Blocker waits for my OK; "skip review" turns it off.
-  Tier 2 plans run with Native (one-writer) execution by default; subagent-driven development only for tasks with several separate deliverables where an early code review saves rework.
+  Write the plan yourself (decisions, not code), check it against the spec, then run `plan-reviewer`; an unfixed Blocker waits for my OK; "skip review" turns it off.
+  Tier 2 plans run with one writer (this session) by default; hand tasks to builder subagents only when a plan has several separate deliverables where an early code review saves rework.
 - **Parallel sessions:** at most 3 working at once; each one re-reads the spec, plan and rules and runs its own reviews, so they burn tokens.
   Prefer lanes (up to 3 sessions, each running related tasks back to back) over one session per task; use waves of 3 when each task needs a fresh context.
   A lane past about half its context stops and reports; the parent starts its successor.
@@ -110,7 +114,6 @@ None of this applies when I ask for cleanup, refactoring or "while you're in the
   The PM runs on Fable and only orchestrates: builders, testers and reviews on Opus 5.5, clerk and scout on Sonnet 5.5, `gpt-6-sol` for one cold review per round.
   A PM hands over at a gate past half its context; I start each new PM from its hand-over prompt.
   Lessons stay in the project's repo; they become rules in the skill only at project close, each with my OK.
-- **Brainstorming opener:** keep the skill's opt-out line, then lead with one concrete guess I can correct, not an open "describe it" question.
 
 ## Writing
 

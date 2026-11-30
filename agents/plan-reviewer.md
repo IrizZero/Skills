@@ -84,7 +84,7 @@ When Y4 was skipped, a NONE or SOFT tier does not clear scope creep; the `Y4:` l
 - Choices the plan author can make without you (names, log wording).
 - Speculation without evidence: no `file:line` that shows the problem, no finding.
 - Anything the plan explicitly defers or rules out (for example a "Not yet specified" or "Out of scope" section).
-- Plan length, step format and placeholders: writing-plans' own Self-Review owns those.
+- Plan length, step format and placeholders: the plan's author owns those.
 
 ## Output schema (strict)
 
@@ -124,4 +124,4 @@ Keep every heading even when its section is empty. An empty review is a valid re
 - Do NOT comment on code outside the plan's scope.
 - Do NOT fabricate a `file:line`. A cited file exists and the line says what you claim.
 - Do NOT pad findings to look thorough.
-- Do NOT propose changes to the superpowers flow itself.
+- Do NOT propose changes to the planning process itself.
