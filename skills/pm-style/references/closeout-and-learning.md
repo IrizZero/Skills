@@ -1,6 +1,8 @@
 # Close-out and learning
 
-Read this when the owner says a project or a round is finished.
+Read this when the owner says a project is finished.
+A round is closed by step 7 of the skill's section 4 (the cold review and the cost count), not by this file.
+The proposal for this skill (step 7 below) waits for project close, unless the owner orders a change sooner.
 
 ## Close-out steps
 

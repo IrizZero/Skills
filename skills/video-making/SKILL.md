@@ -1,6 +1,6 @@
 ---
 name: video-making
-description: Use when amier asks to make, plan, script, narrate, animate, score, edit or revise a video of any kind - a concept or proposal film, a boss video, an explainer, a demo, a promo, a training clip, a study of someone else's video - or talks about a video's storyboard, voice-over, captions, background music or render. Says where past films, tools and lessons live, and how to start a new video without copying the old one's purpose or style.
+description: Use when amier asks to make, plan, script, narrate, animate, score, edit or revise a video of any kind - a concept or proposal film, a boss video, an explainer, a demo, a promo, a training clip, a study of someone else's video - or talks about a video's storyboard, voice-over, captions, background music or render. Also when amier asks which video styles we have, to list the styles, or which style fits a new video (the catalog is styles/README.md). Says where past films, tools and lessons live, and how to start a new video without copying the old one's purpose or style.
 ---
 
 # Video making
@@ -44,8 +44,12 @@ For the starting guesses, read "The brief" section of the closest past record an
 
 ## Pick the tools by the style, not by habit
 
+The style catalog is `styles\README.md` in this skill's folder: every look we have, what each is best and not for, a sample, and a "pick by what the video needs" table.
+When amier asks what styles we have, or which fits a new video, list them from it in one line each and recommend one with the reason.
+
 | The video needs | Start from |
 |---|---|
+| One product or structure made to look solid and premium, an exploded view (style "Studio 3D explainer") | The three.js test shot: copy `C:\Users\amierashraf.hadi\Desktop\AI\threejs-test-shot\shot\`, and read its `STATUS.md` and the style's guide in `styles\` |
 | Drawn 2D diagrams and hardware, precise labels | The film engine: `gen\` (stills from code) and `anim\` (scenes, timeline, frame capture) copied from the closest film |
 | Real 3D camera moves, terrain, particles, glow | The same engine plus a WebGL (three.js) layer, as the "Engine lessons" describe; keep text in SVG on top |
 | Real footage, screen recordings, photos | ffmpeg and Python, as in the change detection videos |
@@ -102,6 +106,20 @@ Rules for gates 2 to 4:
 - Codex cannot hear. It reads the script and looks at frames. How a line sounds is still judged by amier's ear.
 - Load the `codex-exec` skill before the run.
 - Record the findings and amier's decision on each in the video's `STATUS.md`.
+
+**Visual craft reviewers** (added 2026-12-01): for any video whose look is a selling point (Studio 3D explainer, a new style, a hero shot), run the agents `vfx-3d-reviewer` (mode `storyboard` on the stills, then mode `cut` on the first full cut) and `first-watch-viewer` on the same material, in parallel.
+Give both the brief and the paths, never your own flaw list or an earlier score. Weigh the expert's findings against what the first-watch viewer noticed.
+
+**First-watch rule** (added 2026-12-01; it applies to every review of a picture or cut, gates 3 and 4 and any persona or expert review):
+
+- Tag every finding "a viewer notices it on first watch: yes or no". Lead with the yes items.
+  Tell amier plainly which findings are polish he can ignore.
+- Include one first-watch reviewer who sees the cut as a viewer would. Give it phone-size frames (about 390 px wide) and the contact sheet only: no 1:1 crops, no zoom, no pixel values.
+- Zoomed expert passes (1:1 crops, 3 to 5x zooms, RGB readings) are for a final polish round, and only when amier asks for one.
+- Never tell a re-reviewer its earlier score; it anchors the new one.
+- Why: on the three.js test shot (2026-12-01, `C:\Users\amierashraf.hadi\Desktop\AI\threejs-test-shot\STATUS.md`) the expert personas scored 6, then 7, then 7 to 7.5 over three cuts.
+  Most of their late findings were details no viewer sees, such as a pad edge at one pixel position or a rail colour value. amier called it nitpicking.
+  The one persona that watched once on a phone had already said yes at cut 2.
 
 ## Rules that hold for every video
 

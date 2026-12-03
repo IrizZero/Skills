@@ -1,6 +1,6 @@
 # Close-out proposal
 
-Put this to the owner in chat at the end of a project or round.
+Put this to the owner in chat at the end of a project.
 Change the skill only after the owner's OK, and only the rows approved.
 
 ```markdown

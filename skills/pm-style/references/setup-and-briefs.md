@@ -42,31 +42,22 @@ An acceptance line that says "equal" or "the same" names what the tool can actua
 
 A design change after the last stage is a new spec section first, then a session. Never brief from chat.
 
-## The builder's brief
+## The briefs
 
-- Short, pointing at the spec. It names the stage, what done looks like and where to stop.
-- "Stop and report at the end of the stage. Do not start the next one."
-- "If the spec is wrong, say so with numbers. Do not work around it." Name the one place where you expect trouble.
-- "Before writing code, list any acceptance line you cannot meet as written."
-- "Re-read the spec before your checks and before your report." The spec is the one channel; a message is only a pointer and may arrive late.
-- "Stop at half your context window with a note of where you are."
-- The report goes to a file on the branch, with these sections: what was built, differences from the spec, what I could not check, noticed, open questions and decisions for the PM (options and your pick), what the next session needs.
-- The turn ends with a notice of at most 3 lines: done or blocked, the report path, whether a decision is needed.
-- For a screen: "Use the page as a person would and list the defects you find."
-- The commit rules of the owner apply in full. Put them in the brief: explicit paths, no push, and the owner's rule on commit messages.
+Start from `templates/builder-brief.md`, `templates/tester-brief.md` and `templates/clerk-brief.md`.
+The lines a session must follow are in the templates. What follows is for the PM filling them in.
 
-## The tester's brief
-
-- It carries the whole test plan: what is expected, which points or frames, the pass lines, what will be dropped and why.
-- Everything is fixed and committed before any run. Name check points by a rule and by the tool's own step list, not by a scratch script.
-- For a blind test: the reading is done before the tool runs, and file hashes are written first.
-- A forbidden input or window is stated with its margins: say that a tool's own margins count.
-- It hands back one table, two or three named pictures, and what it could not check.
-- Its readers are its own subagents. The PM is woken once per stage, not once per reader.
+- A brief is short and points at the spec. It names the stage, what done looks like and where to stop.
+- The spec is the one channel. A message is only a pointer and may arrive late.
+- Name the one place where you expect trouble.
+- The owner's commit rules go into every brief in full: explicit paths, no push, and the owner's rule on commit messages.
+- The tester's brief carries the whole test plan. Everything is fixed and committed before any run.
+- Name check points by a rule and by the tool's own step list, not by a scratch script.
+- The tester's readers are its own subagents. The PM is woken once per stage, not once per reader.
 
 ## Sizing
 
 - Expect one fresh build session per stage when a stage is a few thousand lines.
-- A stage that may grow gets two sessions planned from the start, and the owner is asked for both starts at once.
+- A stage that may grow gets two sessions planned from the start. Tell the owner up front that the second may need a one-word go, since the app may refuse to start a worktree session on a wake-up turn.
 - Set a stop clock by counting back from what must still happen after the run: the page, the tests, the checks, plus one whole unit of work.
 - Never write "before you do X" to a session that is already working. It will read it after X.

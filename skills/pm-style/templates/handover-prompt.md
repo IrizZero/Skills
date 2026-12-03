@@ -17,7 +17,8 @@ Open with the owner: <a question asked and not answered, or "nothing">.
 Not yet in the state page: <anything decided after the last clerk run, or "nothing">.
 Running: <nothing | session names and what each is doing>.
 
-Start by saying in one line where the work stands and what you will do next. Start no session until the owner answers.
+Start by saying in one line where the work stands and what you will do next.
+Start no session before that line, and none that waits on the open question above. After it, section 5 of the skill says what you may start yourself.
 ```
 
 Before writing it:

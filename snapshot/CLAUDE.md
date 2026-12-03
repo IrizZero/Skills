@@ -57,6 +57,12 @@ Use for audit `USER:` fields, work attribution, task ownership and "current user
   Why: about 25 probe images crowded the 2026-10-21 fence POC session.
 - **Bugs:** reproduce end-to-end, as close to how a real user hits it as possible, and confirm the real failure before proposing a fix. If it truly cannot be reproduced (prod-only, intermittent), say so and state the evidence and uncertainty behind the fix you propose. Before editing a shared function, find every caller and fix it once where they all route, not only on the path the report names.
 - **Quality over estimated cost:** do not let estimated dev cost push you toward a low-quality shortcut; AI implementation is far faster than the human estimates you learned from. Prefer robust, simple, maintainable designs. That is not licence for speculative features: YAGNI still applies.
+- **Time estimates at Claude speed (2026-12-01):** estimate how long work takes at Claude speed, never at human speed.
+  Writing or reading one file, an edit, a note or an agent definition takes 30 to 60 seconds.
+  Only tool runs and waits take minutes: a render or capture (about 2 min for 8 s of 60 fps video), a subagent review (7 to 11 min), a test run (see the repo's rule), and my replies.
+  Split a multi-part job into numbered tasks with honest minutes, fast ones first unless one depends on another.
+  Read the clock (`Get-Date`) before each task; never guess it. Stop when the next task will not fit before the stop time, and say what is left.
+  Why: on 2026-12-01 I estimated seven writing tasks at 40, then 20 to 25 minutes; they took 5 (16:20 to 16:24). The same day I guessed the clock wrong twice.
 - **Reuse before writing:** before adding code, check in order: already in this codebase (helper, util, type, pattern) -> stdlib -> native platform feature (DB constraint, native input, CSS) -> an already-installed dependency. Write new code only when none fits; never add a dependency for what a few lines do. Why: re-implementing what already lives a few files over is the most common agent slop, and every new dependency is upkeep.
 - **GPU check, early (2026-11-20):** when a project does heavy computing (AI models, video, large image work), at its first real run test that the graphics card is actually used, by watching it during the run (`nvidia-smi`), not by reading the code. Tell me which steps run on the card and which on the processor. If it is not used, say why and what it would take. Why: the change detection POC ran for days before anyone told me whether it used the card.
 - **Compaction:** when compacting, keep the modified-file list, worktree path and branch, test commands run with their results, and open owner gates or approvals.
@@ -102,17 +108,18 @@ None of this applies when I ask for cleanup, refactoring or "while you're in the
   Why: on 2026-10-21 a "sceptical boss" prompt grew a small POC.
   A Sol diff review gets a package (the diff, the Scope and acceptance criteria, test results) and returns Blocker, Major and Minor findings only.
   Minors are listed once, never looped on.
-- **Plans** (Tier 2) stay in the same session; move to a fresh one at about half the context, measured with `get_usage`.
+- **Plans** (Tier 2) stay in the same session; move to a fresh one at about 350,000 tokens of context, measured with `get_usage`.
   Write the plan yourself (decisions, not code), check it against the spec, then run `plan-reviewer`; an unfixed Blocker waits for my OK; "skip review" turns it off.
   Tier 2 plans run with one writer (this session) by default; hand tasks to builder subagents only when a plan has several separate deliverables where an early code review saves rework.
 - **Parallel sessions:** at most 3 working at once; each one re-reads the spec, plan and rules and runs its own reviews, so they burn tokens.
   Prefer lanes (up to 3 sessions, each running related tasks back to back) over one session per task; use waves of 3 when each task needs a fresh context.
-  A lane past about half its context stops and reports; the parent starts its successor.
+  A lane past about 350,000 tokens of context stops and reports; the parent starts its successor.
+  Context ceilings are counted in tokens, never the panel's percent, and are cost limits that Claude may adjust (2026-12-03).
   If a chain stalls, my "child completed, continue" is the go-ahead for the next lane or wave.
   Why: on 2026-10-23 seven parallel doc-refresh sessions burned a burst of tokens.
 - **PM style (2026-11-19):** when I say "PM style" or "you are the PM", load the `pm-style` skill and follow it; it works in any repo.
   The PM runs on Fable and only orchestrates: builders, testers and reviews on Opus 5.5, clerk and scout on Sonnet 5.5, `gpt-6-sol` for one cold review per round.
-  A PM hands over at a gate past half its context; I start each new PM from its hand-over prompt.
+  A PM hands over at a gate past 500,000 tokens of context; I start each new PM from its hand-over prompt.
   Lessons stay in the project's repo; they become rules in the skill only at project close, each with my OK.
 
 ## Writing

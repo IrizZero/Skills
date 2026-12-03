@@ -1,7 +1,7 @@
 # Why each rule exists
 
 The evidence behind the rules, without project detail.
-Sources: a module built in PM style over several weeks in October and November 2026 (project A), and a proof of concept run from 10 to 19 November 2026 with 78 logged lessons and one cost count (project B).
+Sources: a module built in PM style over several weeks in October and November 2026 (project A), a proof of concept run from 10 to 19 November 2026 with 78 logged lessons and one cost count (project B), and a refactor of shared code under several modules run from 26 November 2026 (project C).
 Add one line per new or changed rule at each close-out.
 
 ## The hard rules
@@ -44,9 +44,14 @@ Add one line per new or changed rule at each close-out.
 | Rule | What taught it |
 |---|---|
 | Report only at gates, 150 words, one decision | Project B: seven status reports got no reply, each on a very large context. Side questions inside long reports went unanswered. |
+| Start sessions yourself, gate only where needed | Project C, 2026-12-01: the PM asked for a go before each builder of an already approved design, four times in one day. The owner asked it to start them itself and to gate only where it needs the owner. |
 | One state page, rewritten, one fact in one place | Project B: one PM session made 73 writes and 32 commits; one result stood in five places. |
 | The lessons file holds lessons only | Project B: the file grew past 200,000 characters, under a third of it lessons, and the rules stopped being updated from it. |
-| Hand over at a gate past half the window | Projects A and B: the owner's standing rule, and the cost count above. |
+| Context ceilings in tokens, judgement below them | Projects A and B: the owner's standing half-window rule, and the cost count above. Project C, 2026-12: a PM asked the owner to pick a builder's stop percent, and the owner left context handling to the PM. The same start-up load read as 11 percent in one session and 33 percent in another, because the panel counts against the auto-compact setting. The builder ceiling sits just under where the app's own "Auto" setting compacts. Research read the same week shows quality falling as a slope, not at a point, so the ceilings are cost limits. |
+| Terms defined, a round-end step, a rule for passing the ceiling mid-stage, "wait" with sessions running | Audit of 2026-12-03 with a paper test: a fresh reader given only this skill answered four of eight everyday PM situations clearly. These lines close the other four. |
+| A night inside a stage, a blind test fixed before the build, the cost count as the PM's own work | Same audit, second paper test: three older pairs of lines pulled against each other. Each now names which one wins. |
+| Brief templates for builder, tester and clerk | Same audit: every PM rebuilt the briefs by hand from a list of bullets, on the dearest model. Cost not measured. Projects A and B: a line missing from a brief once cost a whole extra session. |
+| Skill changes proposed at project close only | Same audit: the skill said "project or round" where the owner's rule says project close. The owner can still order a change at any time, as on 2026-12-01 and 2026-12-03. |
 | Check commit messages when written | Project B: a message that broke an owner rule was found only at push time and cost a rewrite of eight commits. |
 | Count the cost at the end of each round | Project B: the count was run once, late. The questions set for the end of the trial were never answered. |
 

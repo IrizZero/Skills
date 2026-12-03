@@ -23,7 +23,11 @@ Each has a date. Check one again before a design depends on it; the app changes.
 
 ## Context
 
-- A fresh session already holds about 100,000 tokens before it reads anything. (2026-11)
+- A fresh session already holds about 110,000 tokens before it reads anything. (measured 2026-12; about 100,000 in 2026-11)
+- The context panel has an "Auto-compact at" setting. It is saved per model, so changing it in a session on one model leaves sessions on another model as they were. It sets where the conversation is summarized, not the size of the model. "Auto" is 400,000 on a 1M model and fires near 367,000; set to 1M it fires near 967,000. (app docs and the settings file, 2026-12)
+- `get_usage` shows a session's real value: its window and the percent where auto-compact starts. Read it before a ceiling rests on it. (2026-12)
+- The panel's percent is counted against that setting, so the same start-up load reads as about 11 percent at 1M and about 33 percent at 400,000. Count in tokens. (2026-12)
+- After a compaction, rules scoped to a path and nested instruction files are gone until a matching file is read again. (app docs, 2026-12)
 - After a long idle the app can compact the PM by itself. State that is only in the conversation is then lost; state in files is not.
 - A cached context expires after about an hour. The next call writes the whole context again.
 - A `get_usage` reading taken before a compaction is stale after it.

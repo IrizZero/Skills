@@ -7,7 +7,7 @@ A gate should take the PM five to ten minutes.
 1. Read the builder's report file. Read "noticed" and "what I could not check" first.
 2. Check the claim with one command or one file range: the diff's file list, a hash against the reference, the status of the worktree, that nothing heavy is still running.
    A report is a claim, not proof.
-3. Read the tester's table. Look at the two or three decisive pictures. Check the one number the verdict rests on.
+3. Read the tester's table. Look at the one or two decisive pictures. Check the one number the verdict rests on.
 4. **Scope check.** Re-read the Scope line. Write "Grows the goal: no", or name what grows it and take it to the owner before it is built.
 5. **Number check.** Each number in your report: measured (how, on which input) or carried. A number measured on a round trip is not a number for one way; say which errors cancelled.
 6. Verdict: passed, passed with named limits, or failed. A failure is reported as it is. Never make the test easier to improve a number, and never hide a miss.
@@ -56,8 +56,7 @@ A gate should take the PM five to ten minutes.
 
 ## Size the proof
 
-- A proof of concept does not need a product's proof.
-- Propose the short test first, with its machine time, and name what it leaves unproven. The owner can ask for more.
+- A proof of concept does not need a product's proof. Hard rule 7 of the skill says how to propose the test; the owner can ask for more.
 - Readers of pictures are the dearest part of a test. Use as few points and readers as the claim needs.
 - Run the whole test suite once per stage, at the end, unless shared code changed.
 
