@@ -51,13 +51,14 @@ The lines a session must follow are in the templates. What follows is for the PM
 - The spec is the one channel. A message is only a pointer and may arrive late.
 - Name the one place where you expect trouble.
 - The owner's commit rules go into every brief in full: explicit paths, no push, and the owner's rule on commit messages.
-- The tester's brief carries the whole test plan. Everything is fixed and committed before any run.
+- The tester's brief carries the whole test plan. A big plan is split by decision into two briefs. Everything is fixed and committed before any run.
 - Name check points by a rule and by the tool's own step list, not by a scratch script.
 - The tester's readers are its own subagents. The PM is woken once per stage, not once per reader.
 
 ## Sizing
 
 - Expect one fresh build session per stage when a stage is a few thousand lines.
+- A stage that needs new test fixtures, or a test plan too big for one session, is planned as two sessions from the start (plan and fixtures, then tests; or pins, then the move). Each new session costs about 100,000 tokens before it reads anything, so one session that finishes costs less than two that restart.
 - A stage that may grow gets two sessions planned from the start. Tell the owner up front that the second may need a one-word go, since the app may refuse to start a worktree session on a wake-up turn.
 - Set a stop clock by counting back from what must still happen after the run: the page, the tests, the checks, plus one whole unit of work.
 - Never write "before you do X" to a session that is already working. It will read it after X.

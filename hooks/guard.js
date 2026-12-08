@@ -214,9 +214,54 @@ function secretRefs(segment) {
   return names.filter((n) => SECRET_NAME.test(n));
 }
 
+// Context output from a search on appsettings (owner 2026-12-08): on 2026-12-02 a grep -A6 on
+// appsettings.json printed a committed credential from a line next to the key. A command is denied
+// when it names an appsettings*.json file (or an appsettings* glob) anywhere, a pipe included, and
+// one of its grep / egrep / fgrep / rg / git grep / Select-String / sls calls asks for context lines.
+// Flags are read with quoted patterns blanked, so a pattern holding " -A" does not count; lower-case
+// -c (count), -i and -n are not context flags.
+const APPSETTINGS_FILE = /appsettings[\w.*\-]*(?:\.json\b|\*)/i;
+const CONTEXT_SEARCH = new RegExp(PREFIX + '(?:(?:grep|egrep|fgrep|rg)(?:\\.exe)?|git(?:\\.exe)?\\s+grep|(Select-String|sls))\\b', 'gi');
+const GREP_CONTEXT = /(?:^|\s)(?:-[a-zA-Z]*[ABC](?:\d+)?(?=[\s=]|$)|--(?:after-|before-)?context\b)/;
+const SLS_CONTEXT = /(?:^|\s)-Co(?:n(?:t(?:e(?:x(?:t)?)?)?)?)?(?=[\s:]|$)/i;
+
+function contextSearchOnAppsettings(cmd) {
+  if (!APPSETTINGS_FILE.test(cmd)) return false;
+  for (const m of cmd.matchAll(CONTEXT_SEARCH)) {
+    const seg = segment(cmd.slice(m.index + m[0].length));
+    const flags = seg.replace(/"(?:[^"\\`]|[\\`].)*"|'[^']*'/g, '""');
+    if ((m[1] ? SLS_CONTEXT : GREP_CONTEXT).test(flags)) return true;
+  }
+  return false;
+}
+
+// The same rule for the built-in Grep tool (owner 2026-12-08). Target: `path` names an
+// appsettings*.json file, or `glob` contains "appsettings". Denied when -A / -B / -C / context is a
+// number above 0, or multiline is on (a dotall match can span the lines next to the key). Denied in
+// every output_mode, as the shell rule does. A directory search with no appsettings glob is not
+// checked: it may still reach appsettings files inside it (known limit).
+const APPSETTINGS_JSON_NAME = /^appsettings[\w.\-]*\.json$/i;
+
+function grepContextOnAppsettings(ti) {
+  const base = path.basename(String(ti.path || '').replace(/[\\/]+$/, ''));
+  if (!APPSETTINGS_JSON_NAME.test(base) && !/appsettings/i.test(String(ti.glob || ''))) return false;
+  if (['-A', '-B', '-C', 'context'].some((k) => Number(ti[k]) > 0)) return true;
+  return ti.multiline === true || ti.multiline === 'true';
+}
+
+function checkGrepTool(ti) {
+  if (grepContextOnAppsettings(ti)) {
+    decide('deny', 'Never print a secret: context lines (or a multiline match) around a key in appsettings can print a neighbouring secret. Search the key by exact name only, with no -A/-B/-C/context and no multiline.');
+  }
+}
+
 function checkSecrets(cmd) {
   if (/ConvertFrom-Json/i.test(cmd) && /appsettings/i.test(cmd)) {
     decide('deny', 'Never print a secret: a ConvertFrom-Json parse error on appsettings echoes the whole file, committed secrets included. Use Select-String on the key lines instead.');
+  }
+
+  if (contextSearchOnAppsettings(cmd)) {
+    decide('deny', 'Never print a secret: context lines around a key in appsettings can print a neighbouring secret. Read the key by exact name only, with no context flags (e.g. grep -n \'"Key"\' file or Select-String -Pattern \'"Key"\').');
   }
 
   const names = NAMES_ONLY.test(cmd);
@@ -471,6 +516,8 @@ function main(input) {
     checkGenerated(ti.file_path || ti.notebook_path);
     checkOvertimePath(ti.file_path || ti.notebook_path);
     checkLoadWrite(ti);
+  } else if (tool === 'Grep') {
+    checkGrepTool(ti);
   } else if (/__archive_session$/.test(tool)) {
     decide('deny', ARCHIVE_DENY);
   } else if (/__set_setting$/.test(tool)) {

@@ -18,7 +18,10 @@ Forbidden: <inputs or windows the test must not touch, with margins; the tool's 
 Rules:
 - If a hard line fails: stop, tune nothing, report it as it is.
 - Your readers are your own subagents. Report once, at the end.
-- Stop at about <350,000> tokens of context with a note of where you are. Count tokens, not the panel's percent.
+- Stop at about <350,000> tokens of context with a note of where you are. Count tokens, not the panel's percent. One number only. Read it with `get_usage` before each long run and write it in your report. Below it, finish what the brief and any review fixes ask.
+- A monitor or background loop reports once: at its end or on the first surprise. Do not end a turn per step.
+- Send test and build output to a file; read back only result lines and failures.
+- Read a settings file that may hold secrets by exact key only, never with context lines.
 - Commits: <the owner's commit rules in full>.
 
 Hand back, in <report path>: one table (claim, result, how it was measured, on which input), two or three named pictures, and what you could not check.

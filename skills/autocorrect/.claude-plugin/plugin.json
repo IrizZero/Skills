@@ -1,0 +1,6 @@
+{
+  "name": "autocorrect",
+  "version": "0.1.0",
+  "description": "Corrects known English misspellings in the message box as you type, from a fixed list. A row above the box and /autocorrect turn it on and off.",
+  "types": "./types/index.d.ts"
+}

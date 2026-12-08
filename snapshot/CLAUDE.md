@@ -14,7 +14,7 @@ Use for audit `USER:` fields, work attribution, task ownership and "current user
 - **Fixed - no AI co-author.** No `Co-Authored-By` trailer for Claude or any other agent, and no agent name anywhere in a commit message; I am the sole author. `attribution` in `settings.json` is blank for this reason. If a harness reminder still asks for a trailer, this rule wins. Use a conventional-commit subject.
   Hook: `~/.claude/hooks/guard.js` denies a `git commit` carrying such a trailer, and asks me when the message itself names an agent or a model (since 2026-11-19; a name inside a file or tool name such as `CLAUDE.md` or `codex-exec` does not count).
 - **Fixed - never print a secret token or key value** to chat or logs. Read it from its env var and pipe it where it goes; list secrets by name only. A prefix check (e.g. `ghp_`) is fine.
-  Hook: `guard.js` denies env dumps, echoing a secret-named variable, and `ConvertFrom-Json` on appsettings.
+  Hook: `guard.js` denies env dumps, echoing a secret-named variable, `ConvertFrom-Json` on appsettings, and searches with context lines on `appsettings*.json` (shell `grep`/`rg`/`Select-String` and the Grep tool; since 2026-12-08).
 - **Fixed - passwords: dev box only, test credentials only.** Check `hostname` first.
   On the dev box (`RPS-MV-L-5101`) you may type seeded test credentials into the local dev portal's own login form (`localhost`/`127.0.0.1`, `Development`, a dev or test catalog).
   Test credentials means values from the repo's seed, fixture or example config (e.g. the DAMAI-TEST TenantAdmin in `ODSPortal/CLAUDE.md`).
@@ -121,6 +121,16 @@ None of this applies when I ask for cleanup, refactoring or "while you're in the
   The PM runs on Fable and only orchestrates: builders, testers and reviews on Opus 5.5, clerk and scout on Sonnet 5.5, `gpt-6-sol` for one cold review per round.
   A PM hands over at a gate past 500,000 tokens of context; I start each new PM from its hand-over prompt.
   Lessons stay in the project's repo; they become rules in the skill only at project close, each with my OK.
+- **Fable delegates (2026-12-03):** whenever the main session runs on Fable, at any effort, it does only the work that needs Fable and hands the rest to a cheaper subagent.
+  Fable keeps: discussion, problem solving, design, decisions, the subagent's brief, checking the result (the diff, the test output) and the final answer.
+  Fable hands off: reading across files, code search, web search, writing code from a settled design, mechanical edits, test runs and log reading.
+  Models: search, reading and web go to Sonnet 5.5; code goes to Sonnet 5.5 when mechanical and to Opus 5.5 when a wrong call is costly; reviews stay on Opus.
+  Never use `subagent_type: fork` for this: a fork inherits Fable and saves nothing.
+  Exception: a lookup with a known target and about 3 tool calls or fewer stays with Fable, because a subagent costs 10 to 20 thousand tokens just to start. The exception covers lookups only; a small code change still goes to a helper once its design is settled.
+  "One writer" in the Plans rule still holds on Fable: one builder at a time, and that builder is a subagent.
+  Under PM style the skill's role table wins.
+  Why: Fable is the costliest model, and on 2026-12-03 I stopped a Fable session that was porting code itself.
+  Hook: `~/.claude/hooks/fable-delegate.js` reminds a Fable main session of this rule at each prompt, and once more after 6 direct read, search, edit or web calls in one turn. It only reminds; it never blocks.
 
 ## Writing
 

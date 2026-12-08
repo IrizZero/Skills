@@ -1,7 +1,7 @@
 # Why each rule exists
 
 The evidence behind the rules, without project detail.
-Sources: a module built in PM style over several weeks in October and November 2026 (project A), a proof of concept run from 10 to 19 November 2026 with 78 logged lessons and one cost count (project B), and a refactor of shared code under several modules run from 26 November 2026 (project C).
+Sources: a module built in PM style over several weeks in October and November 2026 (project A), a proof of concept run from 10 to 19 November 2026 with 78 logged lessons and one cost count (project B), a refactor of shared code under several modules run from 26 November 2026 (project C), and a later stage-by-stage refactor of shared code closed in December 2026 (project D).
 Add one line per new or changed rule at each close-out.
 
 ## The hard rules
@@ -61,3 +61,18 @@ Add one line per new or changed rule at each close-out.
 |---|---|
 | The owner approves each change to this skill | Decided by the owner on 2026-11-19. A PM that edits its own rules unchecked can write rules that excuse its mistakes. |
 | A size budget | Project B: rules that grow without limit stop being read. |
+
+## Added at the close-out of project D (December 2026)
+
+| Rule | What taught it |
+|---|---|
+| Read child and PM context with `get_usage` at each gate | Project D, 2026-12: four sessions passed their ceiling and each was found late. |
+| One ceiling number per child, read before each long run | Project D, 2026-12: a child also stopped early on a second, lower number. |
+| Two sessions planned from the start for a big test plan or new fixtures | Project D, 2026-12: testers cost more than builders in one round because of restarts. |
+| Cold Opus check of a design draft before the owner sees it | Project D, 2026-12: a cold check of a draft overturned the PM's own pick before the owner saw it. |
+| A monitor or loop reports once | Project D, 2026-12: three PM wake-ups from one loop. |
+| Test output to a file; secrets files read by exact key | Project D, 2026-12: one decision cost about 125,000 tokens of test output; a credential was printed by a search with context lines. |
+| Check each noticed item against the acceptance lines | Project D, 2026-12: a noticed item was a Blocker, one more builder round. |
+| An "as today" test cites file and line | Project D, 2026-12: a test claim true for one role only, caught by the red run. |
+| Quote the main branch's commit id at first minutes | Project D, 2026-12: a PM acted on a state 13 commits stale. |
+| Empty worktree folders are a loose end, not a reason to stop a session | Project D, 2026-12: 13 empty folders left. |

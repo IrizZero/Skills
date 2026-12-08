@@ -4,7 +4,7 @@
 
 A gate should take the PM five to ten minutes.
 
-1. Read the builder's report file. Read "noticed" and "what I could not check" first.
+1. Read the builder's report file. Read "noticed" and "what I could not check" first. Check each noticed item against the stage's own acceptance lines: one that breaks a line is a finding.
 2. Check the claim with one command or one file range: the diff's file list, a hash against the reference, the status of the worktree, that nothing heavy is still running.
    A report is a claim, not proof.
 3. Read the tester's table. Look at the one or two decisive pictures. Check the one number the verdict rests on.
@@ -23,6 +23,7 @@ A gate should take the PM five to ten minutes.
 ## Guard rails against fooling ourselves
 
 - Set a threshold on one data set and test it on another.
+- A test that claims "as today" cites the file and line that shows today's behaviour, any role condition included. The PM checks that citation with one read.
 - Keep one input untouched until the end, run it once, tune nothing afterwards.
 - The code under test never reads the answers.
 - Put a gate between "the test is made" and "the tool is built". Fix the test there, then freeze it. Check that the freeze commit is older than the blind files.

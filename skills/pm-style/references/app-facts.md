@@ -11,6 +11,8 @@ Each has a date. Check one again before a design depends on it; the app changes.
   So a PM started by another PM could not start builders: the owner starts each PM.
 - A round approved while a builder is still busy still needs one more owner turn to start. Say so when asking for the approval. (2026-11)
 - `start_session` takes a `model`, and so does a subagent, so each role runs on its own model.
+- A session started by another session gets no advisor, even when the owner's settings name a default advisor model. Sessions the owner starts do get it. `start_session` has no field for it. (seen by the owner and in the tool's definition, 2026-12)
+  Plan as if builders and testers have no advisor. The owner can switch it on by hand in one child (`/advisor <model>`): name the stage that needs it in the gate report.
 - A session started with `cwd` at a worktree the PM made uses that folder as it is.
 - A session in a worktree loads the project's memory like any other. (2026-11)
 
@@ -18,6 +20,7 @@ Each has a date. Check one again before a design depends on it; the app changes.
 
 - A message to a session works from any turn, but waits until that session's current turn ends. Must-do items go in the brief.
 - The PM is woken only when none of its sessions is still working.
+- Every turn end of a child wakes the PM when no other child is working. A child that ends a turn per step of a loop wakes the PM each time: the brief says to report once.
 - A wake-up note quotes only the start of the session's report. Read the report file, not the note.
 - Never pull a whole session transcript. Read report files, logs by their last lines, documents by line range.
 
@@ -49,4 +52,5 @@ Each has a date. Check one again before a design depends on it; the app changes.
 ## Other tools
 
 - Hooks of the owner can deny a whole command that only names a guarded file. Read such files with the Read tool, never by shell.
+- Removing a worktree leaves its empty folder on disk while an idle session holds it. List it as a loose end; never stop a session to free it.
 - Codex runs: load the `codex-exec` skill first.

@@ -17,7 +17,7 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash|PowerShell|Edit|Write|MultiEdit|NotebookEdit|mcp__.*__archive_session|mcp__.*__set_setting",
+        "matcher": "Bash|PowerShell|Edit|Write|MultiEdit|NotebookEdit|Grep|mcp__.*__archive_session|mcp__.*__set_setting",
         "hooks": [
           {
             "type": "command",
@@ -55,6 +55,14 @@
               "C:/Users/amierashraf.hadi/.claude/hooks/overtime.js"
             ],
             "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "C:/Users/amierashraf.hadi/.claude/hooks/fable-delegate.js"
+            ],
+            "timeout": 10
           }
         ]
       }
@@ -68,6 +76,43 @@
             "command": "node",
             "args": [
               "C:/Users/amierashraf.hadi/.claude/hooks/overtime.js"
+            ],
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "C:/Users/amierashraf.hadi/.claude/hooks/fable-delegate.js"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostModelSwitch": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "C:/Users/amierashraf.hadi/.claude/hooks/fable-delegate.js"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Read|Grep|Glob|Edit|Write|MultiEdit|NotebookEdit|WebSearch|WebFetch|mcp__serena__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "C:/Users/amierashraf.hadi/.claude/hooks/fable-delegate.js"
             ],
             "timeout": 10
           }
@@ -94,11 +139,14 @@
       }
     }
   },
-  "advisorModel": "fable",
-  "inputNeededNotifEnabled": true,
   "modelSettings": {
     "claude-opus-5-5": {
       "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": 1000000
     }
-  }
+  },
+  "advisorModel": "fable",
+  "inputNeededNotifEnabled": true
 }

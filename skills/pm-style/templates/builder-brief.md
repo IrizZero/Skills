@@ -19,7 +19,10 @@ Rules:
 - If the spec is wrong, say so with numbers. Do not work around it.
 - If a hard requirement fails: stop, tune nothing, report the cause.
 - Stop and report at the end of the stage. Do not start the next one.
-- Stop at about <350,000> tokens of context with a note of where you are. Count tokens, not the panel's percent.
+- Stop at about <350,000> tokens of context with a note of where you are. Count tokens, not the panel's percent. One number only. Read it with `get_usage` before each long run and write it in your report. Below it, finish what the brief and any review fixes ask.
+- A monitor or background loop reports once: at its end or on the first surprise. Do not end a turn per step.
+- Send test and build output to a file; read back only result lines and failures.
+- Read a settings file that may hold secrets by exact key only, never with context lines.
 - <For a screen: use the page as a person would and list the defects you find.>
 - Commits: <the owner's commit rules in full: explicit paths, no push, the rule on commit messages>.
 - <The project's own working rules, or where they are.>

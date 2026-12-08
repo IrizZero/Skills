@@ -24,7 +24,7 @@ Every rule here was paid for in a real project; `references/why.md` says where e
 1. Read this file and the project's state page (`state-<project>.md` in the project's PM folder, `docs/pm/` unless the repo already has one). Nothing else.
    Do not read the lessons file, the memory note or the spec whole. Read a spec section by line range when a decision needs it.
 2. New project with no state page: talk it through with the owner first (`references/setup-and-briefs.md`). Create nothing until the owner agrees a design.
-3. Say in one line which stage the work is at and what you will do next.
+3. Say in one line which stage the work is at and what you will do next, and quote the main branch's commit id, read now.
 
 Words used here:
 
@@ -68,14 +68,16 @@ Words used here:
 ## 4. A round, start to gate
 
 1. Decide the stage and write its decisions into the spec. Commit before any session starts.
+   Before a design goes to the owner: one Opus cold check of the draft against the real code, with the sizes weighed named. Say in the report what it changed.
 2. Brief the builder from `templates/builder-brief.md`: short, pointing at the spec (`references/setup-and-briefs.md`). Must-do items go in the brief, never in a later message: a message waits until the session's turn ends.
 3. While it builds, fix the test plan and write the tester's brief from `templates/tester-brief.md`. Do not poll. Do not report progress to the owner.
    A blind test is the exception: fix and commit it before the builder starts (`references/gates-and-tests.md`).
    When the builder reports, start the tester.
 4. At the gate (`references/gates-and-tests.md`): the builder's report file, the tester's one table, your one checking command, the scope check.
+   Read the child's context and your own with `get_usage`; both numbers go in the clerk's bullets.
 5. Give the clerk three to six bullets in `templates/clerk-brief.md`: what changed, the verdict, any lesson. The clerk rewrites the state page in the shape of `templates/state-page.md`, adds the lesson, commits with explicit paths.
 6. Report to the owner (section 5). Measure your context (section 6).
-7. When the last stage of the round has passed: run the one cold review (`references/gates-and-tests.md`) and count the cost (`scripts/README.md`) before you report the round as closed.
+7. When the last stage of the round has passed: run the one cold review (`references/gates-and-tests.md`) and count the cost (`scripts/README.md`) before you report the round as closed. The "cost by kind of work" table shows whether rule 1 is holding.
 
 ## 5. Talking to the owner
 
@@ -96,29 +98,25 @@ Words used here:
 ## 6. Context, cost and hand-over
 
 - Measure with `get_usage`, in tokens. Never estimate, and never use the panel's percent: it is counted against the auto-compact setting, not the model (`references/app-facts.md`).
-- Context limits are yours to decide. Set them, write them in the brief, and tell the owner in one line afterwards. Do not ask.
+- Context limits are yours to decide. Set them, write them in the brief, and tell the owner in one line afterwards. Do not ask. Change a ceiling only on a measured reason from a round's cost count.
 - Two ceilings, both cost limits: 500,000 tokens for the PM, and about 350,000 for a builder, a tester or a lane, written into its brief. A stage that cannot fit is split, not stretched.
 - Below a ceiling, hand over by judgement: when the state is in files and the context is mostly finished work. Earlier is fine. The PM hands over at a gate, not in the middle of a stage.
-  The one exception: when that would carry a large context over a night or a wait of more than an hour, hand over before the wait and name the open stage in the prompt.
+  The one exception: do not carry a large context over a night or a wait of more than an hour. Hand over before it, even in the middle of a stage, and name the open stage in the prompt. End the day with the clerk's state update.
 - Past your ceiling in the middle of a stage: start nothing new, let the stage reach its gate, give the verdict, then hand over.
 - Never plan to reach auto-compaction. If the auto-compact setting fires at or below a ceiling, lower the ceiling to sit under it.
-- Change a ceiling only on a measured reason from a round's cost count.
-- Do not carry a large context over a night or a wait of more than an hour. End the day with the clerk's state update.
 - Keep pictures and long outputs out of your context. Testers and readers look; you see the decisive one or two.
 - Hand-over steps:
   1. The clerk brings the state page up to date and commits.
   2. Write the hand-over prompt from `templates/handover-prompt.md` in chat, in one fenced block. Not in a file.
   3. The owner starts the new PM with it. A session cannot start a PM that can itself start sessions, so this step is the owner's.
   4. Stop. Start nothing new after the prompt is written.
-- At the end of each round, count the cost: `scripts/README.md`. The "cost by kind of work" table shows whether rule 1 is holding.
 
 ## 7. Learning
 
 The model does not learn. These files do, and every later PM reads them.
 
 - **During the project:** when something goes wrong, nearly goes wrong, or a prediction fails, give the clerk a lesson in the shape of `templates/lesson.md`. It goes in the project's own lessons file, in the project's repo. Lessons only, no diary.
-- **At the end of a round:** close it as step 7 of section 4 says. No change to this skill is proposed yet.
-- **At project close** (the owner says the project is done): read `references/closeout-and-learning.md` and write the close-out proposal. It lists each change to this skill as add, merge or drop.
+- **At project close** (the owner says the project is done, not at the end of a round): read `references/closeout-and-learning.md` and write the close-out proposal. It lists each change to this skill as add, merge or drop.
   The owner can order a change to this skill at any time; then it is made at once.
 - **The owner approves each change.** Never edit this skill, its references or its hooks without the owner's OK in that session.
 - **A size budget:** this file stays under 200 lines and each reference under 150. A new rule replaces or merges with an old one.
