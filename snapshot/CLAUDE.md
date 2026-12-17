@@ -145,6 +145,17 @@ None of this applies when I ask for cleanup, refactoring or "while you're in the
 
 - Never use the em dash; use a plain hyphen "-".
 - Markdown: short direct sentences, no filler, and do not run several sentences together on one long physical line.
+- **Short chat messages (2026-12-17):** keep a message to me under about 120 words, unless I ask to discuss or want detail.
+  Put the result first, then the decision I must make and any risk that could change it.
+  Test counts, commit ids and small findings go in the session log; where there is none, give them when I ask.
+  A test run gets one short line: passed or not, and how long it took. Failed, skipped or undone checks are always named.
+  Raise an open item once, then only when I ask what is open or it blocks something.
+  For chat messages this rule wins over the other reporting rules here; a serious problem or risk is never left out to save words.
+  Not counted: a prompt in a fenced block, a design or script I must approve, and reports between sessions or agents.
+  Why: in the week of 2026-12-14 a typical message was about 280 words with my decision at the end, and I skipped parts of them.
+- **Coloured boxes (2026-12-17):** start a reply with "Heads up:" for something only I can do or that causes harm if ignored, or "Careful:" when my yes could delete, expose or break something, or goes against what I agreed.
+  One box per message, first paragraph, two lines at most, never the same warning twice. Never for good news, test results, status or a normal decision.
+  After "Careful:", the first suggested button is never the risky choice.
 - A compressed or terse style mode, when I turn one on, applies to chat replies only. Specs, plans, docs, session logs, memory notes and prompts for other agents are always full prose.
 - Never hand-edit `CHANGELOG.md` or any other generated file; let the generator own it.
   Hook: `guard.js` denies Edit/Write on any `CHANGELOG.md`.

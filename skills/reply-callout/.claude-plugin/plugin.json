@@ -1,0 +1,5 @@
+{
+  "name": "reply-callout",
+  "version": "0.1.0",
+  "description": "Draws a coloured box around the first paragraph of a reply that starts with \"Heads up:\" (amber) or \"Careful:\" (red). The rest of the reply draws as normal."
+}
