@@ -22,16 +22,16 @@ When you reuse something from an old video, say what you reused and why it fits 
 
 Check each path still exists before relying on it.
 
-1. `C:\Users\amierashraf.hadi\Desktop\AI storage\video-making\README.md`: the rules for filing, the "Engine lessons" (GPU capture, the Edge process leak, SVG vs three.js), and the index of everything kept.
+1. `C:\Users\{{OWNER_LOGIN}}\Desktop\AI storage\video-making\README.md`: the rules for filing, the "Engine lessons" (GPU capture, the Edge process leak, SVG vs three.js), and the index of everything kept.
 2. The video records. Read the one closest to the new job, not all of them:
-   - Solar farm film (the newest, started 2026-11-24): `C:\Users\amierashraf.hadi\Desktop\AI\Solar\video\STATUS.md`. Its `video\anim\README.md` is the most current guide to the animation engine, and `video\audio\kokoro_timed.py` times picture beats to single words.
-   - DAMAi + BIDS security film: `C:\Users\amierashraf.hadi\Desktop\AI\DAMAi BIDS\video\STATUS.md`.
-   - Change detection showcase videos, v1 to v6 (real footage plus HTML scenes, built with ffmpeg and Python): `C:\Users\amierashraf.hadi\Desktop\AI storage\ods-change-detection-poc\video\`, with each version's `-script.md` and the build scripts in `work\`.
-   - Three-tier inspection film (the first one): `C:\Users\amierashraf.hadi\Desktop\AI\ytl proposal\video\STATUS.md`.
+   - Solar farm film (the newest, started 2026-11-24): `C:\Users\{{OWNER_LOGIN}}\Desktop\AI\Solar\video\STATUS.md`. Its `video\anim\README.md` is the most current guide to the animation engine, and `video\audio\kokoro_timed.py` times picture beats to single words.
+   - DAMAi + BIDS security film: `C:\Users\{{OWNER_LOGIN}}\Desktop\AI\DAMAi BIDS\video\STATUS.md`.
+   - Change detection showcase videos, v1 to v6 (real footage plus HTML scenes, built with ffmpeg and Python): `C:\Users\{{OWNER_LOGIN}}\Desktop\AI storage\ods-change-detection-poc\video\`, with each version's `-script.md` and the build scripts in `work\`.
+   - Three-tier inspection film (the first one): `C:\Users\{{OWNER_LOGIN}}\Desktop\AI\ytl proposal\video\STATUS.md`.
    - Add each new video's record to this list when you start it.
-3. Music: `C:\Users\amierashraf.hadi\Desktop\AI storage\video-making\music-library\README.md` (how the scores were made, levels against the voice, how to render more).
+3. Music: `C:\Users\{{OWNER_LOGIN}}\Desktop\AI storage\video-making\music-library\README.md` (how the scores were made, levels against the voice, how to render more).
 4. Voice: the "Text to speech" section of the global `~/.claude/CLAUDE.md` (Kokoro in `C:\tools\kokoro`, how to write lines that sound human).
-5. Ideas from outside: `C:\Users\amierashraf.hadi\Desktop\AI storage\video-making\reference-videos\` (each with a `report\` of what we learned).
+5. Ideas from outside: `C:\Users\{{OWNER_LOGIN}}\Desktop\AI storage\video-making\reference-videos\` (each with a `report\` of what we learned).
 
 Standing rules inside a film's `STATUS.md` (for example the BIDS alarm rules or "Railway-only things") belong to that film's product and story.
 Carry one over only when the new video shows the same product or claim.
@@ -49,7 +49,7 @@ When amier asks what styles we have, or which fits a new video, list them from i
 
 | The video needs | Start from |
 |---|---|
-| One product or structure made to look solid and premium, an exploded view (style "Studio 3D explainer") | The three.js test shot: copy `C:\Users\amierashraf.hadi\Desktop\AI\threejs-test-shot\shot\`, and read its `STATUS.md` and the style's guide in `styles\` |
+| One product or structure made to look solid and premium, an exploded view (style "Studio 3D explainer") | The three.js test shot: copy `C:\Users\{{OWNER_LOGIN}}\Desktop\AI\threejs-test-shot\shot\`, and read its `STATUS.md` and the style's guide in `styles\` |
 | Drawn 2D diagrams and hardware, precise labels | The film engine: `gen\` (stills from code) and `anim\` (scenes, timeline, frame capture) copied from the closest film |
 | Real 3D camera moves, terrain, particles, glow | The same engine plus a WebGL (three.js) layer, as the "Engine lessons" describe; keep text in SVG on top |
 | Real footage, screen recordings, photos | ffmpeg and Python, as in the change detection videos |
@@ -59,7 +59,7 @@ When you copy the film engine, apply the "Engine lessons" to the copy before its
 
 ## Start the project
 
-- One folder per video: `C:\Users\amierashraf.hadi\Desktop\AI\<Video name>\video\`, with the sources (proposal, deck, pictures) in the parent folder.
+- One folder per video: `C:\Users\{{OWNER_LOGIN}}\Desktop\AI\<Video name>\video\`, with the sources (proposal, deck, pictures) in the parent folder.
 - Start its own `STATUS.md` at once: brief, owner decisions, where things are, each cut with what changed. Keep it current; it is how the next session continues without amier explaining again.
 - Copy only the parts that fit the new brief, and say in `STATUS.md` what was copied from where.
 
@@ -117,7 +117,7 @@ Give both the brief and the paths, never your own flaw list or an earlier score.
 - Include one first-watch reviewer who sees the cut as a viewer would. Give it phone-size frames (about 390 px wide) and the contact sheet only: no 1:1 crops, no zoom, no pixel values.
 - Zoomed expert passes (1:1 crops, 3 to 5x zooms, RGB readings) are for a final polish round, and only when amier asks for one.
 - Never tell a re-reviewer its earlier score; it anchors the new one.
-- Why: on the three.js test shot (2026-12-01, `C:\Users\amierashraf.hadi\Desktop\AI\threejs-test-shot\STATUS.md`) the expert personas scored 6, then 7, then 7 to 7.5 over three cuts.
+- Why: on the three.js test shot (2026-12-01, `C:\Users\{{OWNER_LOGIN}}\Desktop\AI\threejs-test-shot\STATUS.md`) the expert personas scored 6, then 7, then 7 to 7.5 over three cuts.
   Most of their late findings were details no viewer sees, such as a pad edge at one pixel position or a rail colour value. amier called it nitpicking.
   The one persona that watched once on a phone had already said yes at cut 2.
 
@@ -133,7 +133,7 @@ Give both the brief and the paths, never your own flaw list or an earlier score.
 ## When the video is done
 
 - File kept output in `ai storage` only on amier's word.
-  A video-only project goes in `C:\Users\amierashraf.hadi\Desktop\AI storage\video-making\<video>\`, its music in `music-library\<video>\`, with a row in that README's index.
+  A video-only project goes in `C:\Users\{{OWNER_LOGIN}}\Desktop\AI storage\video-making\<video>\`, its music in `music-library\<video>\`, with a row in that README's index.
   A video made as one part of wider work stays in that project's own `ai storage` folder, with a pointer in the video-making README.
 - A lesson that will matter for other videos goes into the video-making README ("Engine lessons" or the rules), not only into the video's `STATUS.md`.
 - If this skill pointed somewhere wrong or missed something, fix the skill too.

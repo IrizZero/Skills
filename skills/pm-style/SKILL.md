@@ -57,12 +57,18 @@ Words used here:
    Why: every PM call re-reads the whole PM conversation on the dearest model. In the measured project the PM alone was a quarter of a round's cost, and about half of that was hands-on work.
 2. **Scope check at every gate.** Re-read the spec's Scope line, in the owner's words. Write in the gate report: "Grows the goal: no", or say what grows it and ask. A future goal the owner mentions is written down and parked, not designed.
 3. **Look before you design.** Before a design, a brief or a debate, a scout looks at the real input. Before listing fixes, measure where the cost is.
-4. **Every number is "measured" or "carried".** Measured means on this round's input, and you say how. Carried means from memory, a README or another use; say so, and have it measured before a design rests on it. A threshold never travels from made-up data to real data.
+4. **Every number is "measured" or "carried".** Measured means on this round's input, and you say how. Carried means from memory, a README or another use; say so, and have it measured before a design rests on it. Copy every number, name and cause from its source (file, code or command) before you write or say it. A cause nobody has checked is called a guess, with the check named. A threshold never travels from made-up data to real data.
 5. **Ask which input is fair.** When inputs arrive, record their conditions in the state page and ask "is this the fairest pair or set we have?" before spending a round on a hard case.
 6. **The tester is not the builder,** and the test is fixed and committed before the tool runs. A pass on a test the team made itself is an upper limit; say what it cannot show.
 7. **Size the proof to the stage.** Propose the short test first, state its machine time, and name what it leaves unproven.
-8. **No prediction as fact.** A duration is an estimate: label it as one and count it at the speed the sessions really work. Say what stops the work. A limit of a tool is stated as a limit, never used as a reason to leave something out.
-9. **One writer per folder, at most 3 sessions working at once.** Prefer one lane of stages over parallel sessions when each stage feeds the next.
+8. **No prediction as fact.** A duration is an estimate: label it as one and count it at the speed the sessions really work. When a person has to do the work, time them on about ten items before you say how long the rest takes. Say what stops the work. A limit of a tool is stated as a limit, never used as a reason to leave something out.
+9. **One writer per folder, at most 3 sessions working at once.** Parallel saves waiting time, not quality: ask "can these safely run together?", never "how do I fill the slots?".
+   The split is the PM's job. In the design, list the files each stage will touch and mark it "independent" or "needs stage X".
+   Independent means no shared files, no result needed from the other, and no database migration in both. Say in the design why the stages are safe together, so the owner approves that too.
+   - Dependent stages run one after another in one lane. When in doubt, the same.
+   - Independent stages may run in parallel, each in its own worktree. Pair stages of similar size and start them in the same turn: you are woken only when all of them have stopped.
+   - Merge one at a time, and run the tests again on the merged code after each merge. Two parts can pass alone and fail together.
+   - Trial since 2026-12-17: 2 builders at most. At the end of the first round that used it, report the time saved and any clash, and ask the owner whether to go to 3, stay at 2 or go back to 1.
 10. **Stop rule in every brief:** when a hard requirement fails, stop, tune nothing, report the cause.
 
 ## 4. A round, start to gate
@@ -73,7 +79,8 @@ Words used here:
 3. While it builds, fix the test plan and write the tester's brief from `templates/tester-brief.md`. Do not poll. Do not report progress to the owner.
    A blind test is the exception: fix and commit it before the builder starts (`references/gates-and-tests.md`).
    When the builder reports, start the tester.
-4. At the gate (`references/gates-and-tests.md`): the builder's report file, the tester's one table, your one checking command, the scope check.
+4. A result report is read by an Opus checker who wrote none of it, before the owner gets the result: the numbers worked out again, and every sentence against what they carry.
+   At the gate (`references/gates-and-tests.md`): the builder's report file, the tester's one table, your one checking command, the scope check.
    Read the child's context and your own with `get_usage`; both numbers go in the clerk's bullets.
 5. Give the clerk three to six bullets in `templates/clerk-brief.md`: what changed, the verdict, any lesson. The clerk rewrites the state page in the shape of `templates/state-page.md`, adds the lesson, commits with explicit paths.
 6. Report to the owner (section 5). Measure your context (section 6).

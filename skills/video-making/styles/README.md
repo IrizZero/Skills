@@ -23,7 +23,7 @@ A style is a toolkit, not a template: the brief still decides (see "Past videos 
 - Not for: showing real results, or a premium product close-up.
 - Made with: the SVG film engine (`gen\` stills, `anim\` scenes and frame capture in headless Edge), Kokoro, code-made music.
 - Effort: the biggest; storyboard, narration, animation lanes and review gates. Days.
-- Sample frame: `C:\Users\amierashraf.hadi\Desktop\AI\Solar\storyboard\cut5-proposal\now\02-from-the-air.png`.
+- Sample frame: `C:\Users\{{OWNER_LOGIN}}\Desktop\AI\Solar\storyboard\cut5-proposal\now\02-from-the-air.png`.
 - Records: Solar (newest), DAMAi + BIDS, YTL three-tier; paths in `SKILL.md`, "Read first".
 - Guide: not written yet. The Solar film's `video\anim\README.md` is the working manual.
 
@@ -34,8 +34,8 @@ A style is a toolkit, not a template: the brief still decides (see "Past videos 
 - Not for: anything without footage, or where footage frames may not leave the box (never send them to outside services).
 - Made with: ffmpeg and Python build scripts, HTML scenes captured to video, Kokoro, code-made music.
 - Effort: medium; most time goes into choosing clips and checking every number against its source.
-- Sample frames: `C:\Users\amierashraf.hadi\Desktop\AI storage\ods-change-detection-poc\storyboard\v6\frames\`.
-- Records: `C:\Users\amierashraf.hadi\Desktop\AI storage\ods-change-detection-poc\video\` (each version's `-script.md`, build scripts in `work\`).
+- Sample frames: `C:\Users\{{OWNER_LOGIN}}\Desktop\AI storage\ods-change-detection-poc\storyboard\v6\frames\`.
+- Records: `C:\Users\{{OWNER_LOGIN}}\Desktop\AI storage\ods-change-detection-poc\video\` (each version's `-script.md`, build scripts in `work\`).
 - Guide: not written yet.
 
 ### 3. Studio 3D explainer
@@ -45,8 +45,8 @@ A style is a toolkit, not a template: the brief still decides (see "Past videos 
 - Not for: photoreal shots (use real footage or an AI video service, amier's call), characters, or long stories on its own.
 - Made with: three.js r187 in headless Edge on the RTX card, SSAA, GTAO, VSM shadows, procedural textures, an SVG type layer, `--search` to check the framing by measurement.
 - Effort: an 8 s shot took one afternoon over four cuts; a second shot reusing the template should take much less.
-- Sample: `C:\Users\amierashraf.hadi\Desktop\AI storage\video-making\threejs-test-shot\video\cut4.mp4` and `cut4-end-frame.png`.
-- Record and template: `C:\Users\amierashraf.hadi\Desktop\AI\threejs-test-shot\` (`STATUS.md`, `shot\`).
+- Sample: `C:\Users\{{OWNER_LOGIN}}\Desktop\AI storage\video-making\threejs-test-shot\video\cut4.mp4` and `cut4-end-frame.png`.
+- Record and template: `C:\Users\{{OWNER_LOGIN}}\Desktop\AI\threejs-test-shot\` (`STATUS.md`, `shot\`).
 - Guide: `studio-3d.md` in this folder (dos and don'ts with reasons, 2026-12-01).
 
 ## Adding a style

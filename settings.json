@@ -23,7 +23,20 @@
             "type": "command",
             "command": "node",
             "args": [
-              "C:/Users/amierashraf.hadi/.claude/hooks/guard.js"
+              "C:/Users/{{OWNER_LOGIN}}/.claude/hooks/guard.js"
+            ],
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Skill|Agent|mcp__serena__(replace|insert|rename|safe_delete).*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "C:/Users/{{OWNER_LOGIN}}/.claude/hooks/heavy-build.js"
             ],
             "timeout": 10
           }
@@ -38,7 +51,7 @@
             "type": "command",
             "command": "node",
             "args": [
-              "C:/Users/amierashraf.hadi/.claude/hooks/serena-notice.js"
+              "C:/Users/{{OWNER_LOGIN}}/.claude/hooks/serena-notice.js"
             ],
             "timeout": 10
           }
@@ -52,7 +65,7 @@
             "type": "command",
             "command": "node",
             "args": [
-              "C:/Users/amierashraf.hadi/.claude/hooks/overtime.js"
+              "C:/Users/{{OWNER_LOGIN}}/.claude/hooks/overtime.js"
             ],
             "timeout": 10
           },
@@ -60,7 +73,15 @@
             "type": "command",
             "command": "node",
             "args": [
-              "C:/Users/amierashraf.hadi/.claude/hooks/fable-delegate.js"
+              "C:/Users/{{OWNER_LOGIN}}/.claude/hooks/fable-delegate.js"
+            ],
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "C:/Users/{{OWNER_LOGIN}}/.claude/hooks/heavy-build.js"
             ],
             "timeout": 10
           }
@@ -75,7 +96,7 @@
             "type": "command",
             "command": "node",
             "args": [
-              "C:/Users/amierashraf.hadi/.claude/hooks/overtime.js"
+              "C:/Users/{{OWNER_LOGIN}}/.claude/hooks/overtime.js"
             ],
             "timeout": 10
           },
@@ -83,7 +104,7 @@
             "type": "command",
             "command": "node",
             "args": [
-              "C:/Users/amierashraf.hadi/.claude/hooks/fable-delegate.js"
+              "C:/Users/{{OWNER_LOGIN}}/.claude/hooks/fable-delegate.js"
             ],
             "timeout": 10
           }
@@ -97,7 +118,7 @@
             "type": "command",
             "command": "node",
             "args": [
-              "C:/Users/amierashraf.hadi/.claude/hooks/fable-delegate.js"
+              "C:/Users/{{OWNER_LOGIN}}/.claude/hooks/fable-delegate.js"
             ],
             "timeout": 10
           }
@@ -112,7 +133,7 @@
             "type": "command",
             "command": "node",
             "args": [
-              "C:/Users/amierashraf.hadi/.claude/hooks/fable-delegate.js"
+              "C:/Users/{{OWNER_LOGIN}}/.claude/hooks/fable-delegate.js"
             ],
             "timeout": 10
           }
@@ -122,7 +143,7 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "node \"C:/Users/amierashraf.hadi/.claude/statusline.js\""
+    "command": "node \"C:/Users/{{OWNER_LOGIN}}/.claude/statusline.js\""
   },
   "enabledPlugins": {
     "csharp-lsp@claude-plugins-official": true,

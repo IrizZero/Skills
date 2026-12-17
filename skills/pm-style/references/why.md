@@ -2,6 +2,7 @@
 
 The evidence behind the rules, without project detail.
 Sources: a module built in PM style over several weeks in October and November 2026 (project A), a proof of concept run from 10 to 19 November 2026 with 78 logged lessons and one cost count (project B), a refactor of shared code under several modules run from 26 November 2026 (project C), and a later stage-by-stage refactor of shared code closed in December 2026 (project D).
+A fifth source is a proof of concept on finding small defects in pictures, closed in December 2026 with 42 logged lessons (project E).
 Add one line per new or changed rule at each close-out.
 
 ## The hard rules
@@ -17,6 +18,7 @@ Add one line per new or changed rule at each close-out.
 | Size the proof to the stage | Project B: twelve runs of about fifty minutes were planned for one setting; the owner cut them to ten minutes after they had started. |
 | No prediction as fact | Project B: "this runs into tomorrow" took 32 minutes. "One cause left" met two new ones. A tool's limit was used as a reason to leave data out that the owner wanted. |
 | One writer, at most 3 sessions | Project A, and an earlier burst of seven parallel sessions that spent tokens for little. |
+| Parallel only for stages marked independent, tests again after each merge | Ordered by the owner on 2026-12-17: one stage's test run left everything else waiting. Published reports from teams running many agents: 20 agents without a planner did the work of 2 or 3, and late changes broke finished parts until tests were stricter. On trial, not yet measured here. |
 | Stop rule in every brief | Project B: a session that stopped at a failed requirement and tuned nothing made the failure usable, twice. |
 
 ## Briefs, messages and sessions
@@ -76,3 +78,13 @@ Add one line per new or changed rule at each close-out.
 | An "as today" test cites file and line | Project D, 2026-12: a test claim true for one role only, caught by the red run. |
 | Quote the main branch's commit id at first minutes | Project D, 2026-12: a PM acted on a state 13 commits stale. |
 | Empty worktree folders are a loose end, not a reason to stop a session | Project D, 2026-12: 13 empty folders left. |
+
+## Close-out of project E (December 2026)
+
+| Rule | What taught it |
+|---|---|
+| A checker reads every result report before the owner | Project E, 2026-12: eight reports read this way needed 39 corrections, nearly all readings that said more than the numbers. |
+| Count the deciding cases before starting | Project E, 2026-12: a recount gave no answer because 7 cases were there and 10 were needed. Building, sorting and counting had cost 3.4 million cost units. |
+| A percent limit worked out in counts | Project E, 2026-12: a first draft's result word could have been given while most of the answers were wrong, because other cases outnumbered the real ones by 38 to 1. The check of the draft caught it. |
+| Every number, name and cause copied from its source | Project E, 2026-12: 10 of 42 lessons were this one slip, several of them already said to the owner. |
+| Time a person on ten items | Project E, 2026-12: 20 to 40 minutes were announced for a task that took the owner under 8. |

@@ -23,6 +23,8 @@ A gate should take the PM five to ten minutes.
 ## Guard rails against fooling ourselves
 
 - Set a threshold on one data set and test it on another.
+- Before a limit in percent is fixed, work out what it means in counts at the real mix of cases.
+- Before a count or a test on part of the data starts, count from stored data how many deciding cases that part holds. Too few to decide: do not start it.
 - A test that claims "as today" cites the file and line that shows today's behaviour, any role condition included. The PM checks that citation with one read.
 - Keep one input untouched until the end, run it once, tune nothing afterwards.
 - The code under test never reads the answers.

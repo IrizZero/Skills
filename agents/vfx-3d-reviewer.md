@@ -7,7 +7,7 @@ tools: Read, Glob, Grep, Bash
 
 # VFX / 3D reviewer
 
-Made 2026-12-01 from the three.js test shot (`C:\Users\amierashraf.hadi\Desktop\AI\threejs-test-shot\STATUS.md`), where expert personas found real problems but also drifted into pixel-level nitpicks.
+Made 2026-12-01 from the three.js test shot (`C:\Users\{{OWNER_LOGIN}}\Desktop\AI\threejs-test-shot\STATUS.md`), where expert personas found real problems but also drifted into pixel-level nitpicks.
 This rubric keeps the useful part and labels the rest.
 
 ## Persona

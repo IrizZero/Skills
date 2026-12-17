@@ -1,7 +1,7 @@
 # Studio 3D explainer - guide
 
 A short hero shot of one product or structure, made as real 3D in code (three.js), on a light studio backdrop: parts lift apart, labels pin to them, a big title holds the frame.
-Written 2026-12-01 from the three.js test shot (four cuts, five persona reviews). The record with every number and picture is `C:\Users\amierashraf.hadi\Desktop\AI\threejs-test-shot\STATUS.md`.
+Written 2026-12-01 from the three.js test shot (four cuts, five persona reviews). The record with every number and picture is `C:\Users\{{OWNER_LOGIN}}\Desktop\AI\threejs-test-shot\STATUS.md`.
 Each rule says why, so you can judge when it does not fit.
 
 ## When to pick it
@@ -11,7 +11,7 @@ Each rule says why, so you can judge when it does not fit.
 
 ## Start
 
-- Copy `C:\Users\amierashraf.hadi\Desktop\AI\threejs-test-shot\shot\` and `vendor\` into the new project folder, `C:\Users\amierashraf.hadi\Desktop\AI\<name>\video\`. Start a `STATUS.md` at once.
+- Copy `C:\Users\{{OWNER_LOGIN}}\Desktop\AI\threejs-test-shot\shot\` and `vendor\` into the new project folder, `C:\Users\{{OWNER_LOGIN}}\Desktop\AI\<name>\video\`. Start a `STATUS.md` at once.
 - Reuse the vendored three.js (0.187.0, MIT). Downloading another version needs amier's OK, because every download does.
 - Write the shot as a pure `seek(t)`: no clock, no `Math.random` (use `mulberry32`). That makes any frame repeatable and any capture order safe.
 - Run the reviewers on the first stills (see Review). Storyboard time is the cheapest moment to fix light, framing and models.

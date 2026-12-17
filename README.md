@@ -12,7 +12,7 @@ The intended flow: on a new machine you tell its Claude Code agent *"install my 
 | `agents/` | 3 subagent definitions (`*.md`) | **additive copy** into `~/.claude/agents/` |
 | `parked/` | superpowers add-ons parked 2026-10-20 (solution-auditor, yagni-guardian + the old flow hooks; plan-reviewer was restored with a YAGNI lens) | **not installed** - see `parked/README.md` |
 | `commands/` | slash commands (`*.md`) - none right now | **additive copy** into `~/.claude/commands/` |
-| `hooks/` | hook scripts `settings.json` runs: `guard.js` (blocks rule breaks), `serena-notice.js` (subagent note), `overtime.js` (ODS work-hours toggle behind the `overtime` skill); plus `guard.test.js` (guard.js tests, `node guard.test.js`) | **agent copy** into `~/.claude/hooks/` (step 4) |
+| `hooks/` | hook scripts `settings.json` runs: `guard.js` (blocks rule breaks), `serena-notice.js` (subagent note), `overtime.js` (ODS work-hours toggle behind the `overtime` skill), `fable-delegate.js` and `heavy-build.js` (reminders only, each with its own test file); plus `guard.test.js` (guard.js tests, `node guard.test.js`) | **agent copy** into `~/.claude/hooks/` (step 4) |
 | `statusline.js` | status line: context-window usage | **agent copy** into `~/.claude/` (step 4) |
 | `settings.json` | plugin + hook + statusline config | **MERGE**, do not overwrite |
 | `snapshot/CLAUDE.md` | global instructions (kept out of the repo root so it does not load as project instructions) | **hands-off** - diff + merge by hand |
@@ -41,6 +41,7 @@ The real values live only in `~/.claude/personal.env`, one `KEY=value` per line,
 OWNER_NAME=Your Name
 OWNER_EMAIL=you@work.example
 CHATGPT_EMAIL=you@personal.example
+OWNER_LOGIN=your.windows.username
 ```
 
 - `install.ps1` / `install.sh` fill the placeholders in the installed copies. Keys they could not fill are listed at the end.

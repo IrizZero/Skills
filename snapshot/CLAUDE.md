@@ -91,6 +91,15 @@ None of this applies when I ask for cleanup, refactoring or "while you're in the
   - 1, bounded feature: agree the design in chat or a short spec, build in the same session, then one `gpt-6-sol` high diff review before merge. No separate plan.
   - 2, risky or long (tenant isolation, auth, migrations or stored formats, contracts between portal, apps and workers, order-dependent or delegated work, multi-week): spec, a lean plan that records decisions not code, `plan-reviewer`, a Sol diff review per part.
     River and the tablet kickoff template are Tier 2 and keep their own rules.
+- **Build size (2026-12-17):** when a chat moves from an idea to building it (I approve a design or say go, in any words), state its size before writing code.
+  The tier sets the process; the size sets who builds.
+  Small (one part, under about 10 code files): build here. On Fable, "here" means one builder subagent.
+  Heavy (several parts, 10 or more code files, or database or tenant changes): suggest PM style in one line with the size, and wait for my yes or no.
+  On my yes, this same chat becomes the PM: load `pm-style`, write the agreed idea down as the design, and delegate the building. If the chat is not on Fable, remind me to switch the model.
+  Only when the chat is already past about 250,000 tokens, give me a kick-off prompt for a new PM session instead.
+  On my no, build here; the 350,000 limit still holds.
+  Why: on 2026-12-17 one session built a 53-file feature itself and reached 961,000 tokens; chats that start as an idea almost never reached PM style.
+  Hook: `~/.claude/hooks/heavy-build.js` reminds at the first code edit after each of my messages (on Fable also at the first hand-off to a subagent that can write), at 10 changed code files, and at 250,000 and 350,000 tokens (500,000 for a PM). It only reminds; it never blocks.
 - **Test-first** where the expected result can be written down first (services, isolation, migrations, rule logic).
   Views: UI gate plus a browser check. Flutter and Python: state what you checked by hand.
   Which test run a change needs is a rule of the repo, not a judgement call. In ODS it is the table in `AGENTS.md`, "Which run a change needs": run `scripts\run-tests.ps1 -Advise` and run what it prints, before each review and before merge.
@@ -110,14 +119,14 @@ None of this applies when I ask for cleanup, refactoring or "while you're in the
   Minors are listed once, never looped on.
 - **Plans** (Tier 2) stay in the same session; move to a fresh one at about 350,000 tokens of context, measured with `get_usage`.
   Write the plan yourself (decisions, not code), check it against the spec, then run `plan-reviewer`; an unfixed Blocker waits for my OK; "skip review" turns it off.
-  Tier 2 plans run with one writer (this session) by default; hand tasks to builder subagents only when a plan has several separate deliverables where an early code review saves rework.
+  Unless I said yes to PM style (Build size), Tier 2 plans run with one writer (this session) by default; hand tasks to builder subagents only when a plan has several separate deliverables where an early code review saves rework.
 - **Parallel sessions:** at most 3 working at once; each one re-reads the spec, plan and rules and runs its own reviews, so they burn tokens.
   Prefer lanes (up to 3 sessions, each running related tasks back to back) over one session per task; use waves of 3 when each task needs a fresh context.
   A lane past about 350,000 tokens of context stops and reports; the parent starts its successor.
   Context ceilings are counted in tokens, never the panel's percent, and are cost limits that Claude may adjust (2026-12-03).
   If a chain stalls, my "child completed, continue" is the go-ahead for the next lane or wave.
   Why: on 2026-10-23 seven parallel doc-refresh sessions burned a burst of tokens.
-- **PM style (2026-11-19):** when I say "PM style" or "you are the PM", load the `pm-style` skill and follow it; it works in any repo.
+- **PM style (2026-11-19):** when I say "PM style" or "you are the PM", or say yes to it under "Build size", load the `pm-style` skill and follow it; it works in any repo.
   The PM runs on Fable and only orchestrates: builders, testers and reviews on Opus 5.5, clerk and scout on Sonnet 5.5, `gpt-6-sol` for one cold review per round.
   A PM hands over at a gate past 500,000 tokens of context; I start each new PM from its hand-over prompt.
   Lessons stay in the project's repo; they become rules in the skill only at project close, each with my OK.
@@ -159,7 +168,7 @@ Load the `codex-exec` skill before any `codex exec` run: command shape, stdin ha
 - Repos live in `C:\git\<RepoName>`, named exactly as on GitHub; never clone into OneDrive, `~` or a scratch folder (OneDrive corrupts `.git`).
 - Run `C:\git\Skills\backup.ps1` only when I ask.
 - Everything else about this box (GitHub login and identity, installed tools and paths, sqlcmd, PATH refresh, PowerShell 5.1 quoting, the AppData redirect): load the `box-runbook` skill before cloning, installing anything, or fixing a git, gh or tool problem.
-- Finished work I want to keep (pages, audio, videos, reports) goes in `C:\Users\amierashraf.hadi\Desktop\ai storage`, not only in a session temp folder.
+- Finished work I want to keep (pages, audio, videos, reports) goes in `C:\Users\{{OWNER_LOGIN}}\Desktop\ai storage`, not only in a session temp folder.
   Read its `README.md` first: it holds the layout, the rules and the index.
 - Text to speech: Kokoro, offline, in `C:\tools\kokoro` (set up 2026-11-11).
   Command line: `C:\tools\kokoro\.venv\Scripts\python.exe C:\tools\kokoro\say.py "text" -o out.mp3`; `--script lines.json -o <folder> --format mp3` makes many clips, and `--help` lists the rest.

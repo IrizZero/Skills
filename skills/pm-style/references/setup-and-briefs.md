@@ -34,7 +34,7 @@ Do not use it for a change that a handful of tool calls settles: the fixed cost 
 - acceptance in two parts: hard requirements, and results that are only reported;
 - settings in real units (metres, seconds), not in pixels or samples of one input;
 - a stop rule: what a session does when a hard requirement fails;
-- the stages, and what each hands over;
+- the stages, what each hands over, the files each will touch, and its mark: "independent" or "needs stage X" (rule 9 of the skill);
 - the working rules the sessions must follow;
 - what is outside scope, including future goals the owner mentioned, parked in the owner's words.
 
